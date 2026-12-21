@@ -3,9 +3,11 @@
 <package format="3">
   <name>concert_navigation</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="val1212.pass@gmail.com">user</maintainer>
-  <license>TODO: License declaration</license>
+  <description>ROS 2 launch files, Nav2 parameters and a behavior tree for the CONCERT omnidirectional mobile base.</description>
+  <maintainer email="val1212.pass@gmail.com">Valerio Passamano</maintainer>
+  <license>Apache-2.0</license>
+  <url type="repository">https://github.com/ADVRHumanoids/concert_nav2</url>
+  <url type="bugtracker">https://github.com/ADVRHumanoids/concert_nav2/issues</url>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

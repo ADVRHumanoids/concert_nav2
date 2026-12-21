@@ -1,0 +1,17 @@
+# colcon workspaces and local simulation data
+/build/
+/install/
+/log/
+/data/
+/maps/
+*.bag
+*.db3
+*.mcap
+*.pcd
+
+# Python and local tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env

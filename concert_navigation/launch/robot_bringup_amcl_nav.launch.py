@@ -6,19 +6,33 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import EnvironmentVariable, LaunchConfiguration
 from ament_index_python.packages import get_package_share_directory
 
+
+def localization_launch_file(share_dir):
+    """Prefer the current AMCL entry point, with support for older overlays."""
+    launch_dir = os.path.join(share_dir, 'launch')
+    for name in ('amcl_localization.launch.py', 'localization.launch.py'):
+        candidate = os.path.join(launch_dir, name)
+        if os.path.isfile(candidate):
+            return candidate
+    raise FileNotFoundError(
+        f'Expected amcl_localization.launch.py or localization.launch.py in {launch_dir}. '
+        'Build and source the concert_localization workspace.'
+    )
+
+
 def generate_launch_description():
-    
     default_map_file = os.path.join(
         get_package_share_directory('concert_mapping'),
         'maps',
         'map_test',
         'my_map.yaml'
     )
-    
+
+    # Never substitute a different environment when the historical map is absent.
     map_file_arg = DeclareLaunchArgument(
         'map_file',
-        default_value=default_map_file,
-        description='Default map file to load'
+        default_value=default_map_file if os.path.isfile(default_map_file) else None,
+        description='Absolute path to the occupancy grid YAML for this environment'
     )
 
     use_sim_time_arg = DeclareLaunchArgument(
@@ -53,7 +67,7 @@ def generate_launch_description():
     # AMCL for localization with the saved map
     amcl_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
-            os.path.join(localization_share_dir, 'launch', 'localization.launch.py')
+            localization_launch_file(localization_share_dir)
         ),
         launch_arguments={
             'map_file': LaunchConfiguration('map_file'),
