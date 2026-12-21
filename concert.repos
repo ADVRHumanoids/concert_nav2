@@ -1,0 +1,17 @@
+repositories:
+  iit-concert-ros-pkg:
+    type: git
+    url: https://github.com/ADVRHumanoids/iit-concert-ros-pkg.git
+    version: 8e49ca88511a34db7aa0a6d6b140884e119729bc
+  perception_utils_ros2:
+    type: git
+    url: https://github.com/ADVRHumanoids/perception_utils_ros2.git
+    version: c151bd0a1908d29190a0cb7bc2cf3f1b71fb2b81
+  concert_mapping:
+    type: git
+    url: https://github.com/ADVRHumanoids/concert_mapping.git
+    version: f9bbbc2e553c3879b51c33e6ff601d314f7d52e3
+  concert_localization:
+    type: git
+    url: https://github.com/ADVRHumanoids/concert_localization.git
+    version: bd4783a3780a35494c88490909dbfec453a91ebe
